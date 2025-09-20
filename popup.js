@@ -1,10 +1,13 @@
+// Polyfill for browser compatibility
+const browserAPI = window.browser || window.chrome;
+
 document.addEventListener('DOMContentLoaded', function() {
     const toggle = document.getElementById('extensionToggle');
     const status = document.getElementById('status');
     const countNumber = document.getElementById('countNumber');
     
     // Load saved state
-    browser.storage.sync.get(['extensionEnabled'], function(result) {
+    browserAPI.storage.local.get(['extensionEnabled'], function(result) {
         const isEnabled = result.extensionEnabled !== false; // Default to true
         updateUI(isEnabled);
     });
@@ -13,16 +16,25 @@ document.addEventListener('DOMContentLoaded', function() {
     toggle.addEventListener('click', function() {
         const isCurrentlyActive = toggle.classList.contains('active');
         const newState = !isCurrentlyActive;
-        
-        browser.storage.sync.set({
+
+        browserAPI.storage.local.set({
             extensionEnabled: newState
         }, function() {
             updateUI(newState);
-            // Notify content script of state change
-            browser.tabs.query({active: true, currentWindow: true}, function(tabs) {
-                browser.tabs.sendMessage(tabs[0].id, {
+            // Notify background script of state change
+            browserAPI.runtime.sendMessage({
+                action: 'toggleExtension',
+                enabled: newState
+            });
+            // Send message directly to content script of active tab
+            browserAPI.tabs.query({active: true, currentWindow: true}, function(tabs) {
+                browserAPI.tabs.sendMessage(tabs[0].id, {
                     action: 'toggleExtension',
                     enabled: newState
+                }, function(response) {
+                    if (browserAPI.runtime.lastError) {
+                        // Ignore errors for tabs without content script
+                    }
                 });
             });
         });
@@ -41,8 +53,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Get audio count from current page
-    browser.tabs.query({active: true, currentWindow: true}, function(tabs) {
-        browser.tabs.sendMessage(tabs[0].id, {
+    browserAPI.tabs.query({active: true, currentWindow: true}, function(tabs) {
+        browserAPI.tabs.sendMessage(tabs[0].id, {
             action: 'getAudioCount'
         }, function(response) {
             if (response && typeof response.count === 'number') {

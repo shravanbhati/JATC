@@ -7,8 +7,12 @@ init();
 
 function init() {
     // Load extension state
-    browser.storage.sync.get(['extensionEnabled'], function(result) {
-        extensionEnabled = result.extensionEnabled !== false;
+    browser.storage.local.get(['extensionEnabled'], function(result) {
+        if (result && result.hasOwnProperty('extensionEnabled')) {
+            extensionEnabled = result.extensionEnabled;
+        } else {
+            extensionEnabled = true;
+        }
         if (extensionEnabled) {
             scanForAudio();
         }
@@ -19,11 +23,20 @@ function init() {
 browser.runtime.onMessage.addListener(function(request, sender, sendResponse) {
     if (request.action === 'toggleExtension') {
         extensionEnabled = request.enabled;
+        browser.storage.local.set({extensionEnabled: extensionEnabled});
         if (extensionEnabled) {
             scanForAudio();
         } else {
             removeAllButtons();
         }
+    } else if (request.action === 'enableExtension') {
+        extensionEnabled = true;
+        browser.storage.local.set({extensionEnabled: true});
+        scanForAudio();
+    } else if (request.action === 'disableExtension') {
+        extensionEnabled = false;
+        browser.storage.local.set({extensionEnabled: false});
+        removeAllButtons();
     } else if (request.action === 'getAudioCount') {
         sendResponse({count: audioElements.length});
     }
