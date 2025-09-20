@@ -1,140 +1,57 @@
-# Japanese Audio & Text Copier - Firefox Extension
+# JATC - Japanese Audio & Text Copier
 
-A Firefox extension designed for Japanese language learners to easily copy audio URLs and text from language learning websites.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+## Description
+
+A Firefox extension designed to enhance the user experience on language learning websites by adding copy buttons to audio elements, allowing easy copying of Japanese audio URLs, Japanese text, and English text.
+
+## Purpose
+
+This extension was especially created for [https://sentencesearch.neocities.org](https://sentencesearch.neocities.org) to facilitate copying audio and text content for language study.
 
 ## Features
 
-- 🎵 **Copy Audio URLs**: One-click copy of MP3/audio file URLs
-- 🇯🇵 **Copy Japanese Text**: Extract and copy Japanese text from sentences
-- 🇺🇸 **Copy English Text**: Extract and copy English translations
-- 🌙 **Dark Theme**: Clean, dark UI that's easy on the eyes
-- ⚡ **Toggle On/Off**: Enable/disable the extension as needed
-- 📱 **Responsive**: Works on both desktop and mobile Firefox
+- **Toggle Functionality**: Enable or disable the extension's features via the popup interface.
+- **Automatic Button Addition**: Dynamically adds copy buttons to audio elements on supported websites.
+- **Clipboard Operations**: Easily copy Japanese audio URLs, Japanese text, and English text to the clipboard with a single click.
+- **User-Friendly Interface**: Simple popup for controlling the extension's behavior.
 
 ## Installation
 
-### Method 1: Load Unpacked Extension (Development)
+### Option 1: Load as Temporary Add-on (Development)
+1. Open Firefox and navigate to `about:debugging`.
+2. Click on "This Firefox" in the left sidebar.
+3. Click "Load Temporary Add-on".
+4. Select the `manifest.json` file from your extension directory.
+5. The extension will be loaded temporarily and available until Firefox is restarted.
 
-1. **Create Extension Folder**:
-   ```
-   japanese-audio-copier/
-   ├── manifest.json
-   ├── popup.html
-   ├── popup.js
-   ├── content.js
-   ├── content.css
-   ├── background.js
-   └── icons/ (optional)
-       ├── icon-16.png
-       ├── icon-32.png
-       ├── icon-48.png
-       └── icon-128.png
-   ```
+### Option 2: Package for Distribution
+1. Zip the extension files (including `manifest.json`, `background.js`, `content.js`, `popup.html`, `popup.js`, `content.css`, and the `icons` folder).
+2. Rename the zip file with a `.xpi` extension.
+3. To install, drag and drop the `.xpi` file into Firefox, or use `about:addons` and select "Install Add-on from file".
 
-2. **Save All Files**: Copy each code file into the appropriate location
+## Usage
 
-3. **Load in Firefox**:
-   - Open Firefox
-   - Type `about:debugging` in the address bar
-   - Click "This Firefox" in the left sidebar
-   - Click "Load Temporary Add-on"
-   - Navigate to your extension folder and select `manifest.json`
+1. After installation, click the extension icon in the Firefox toolbar to open the popup.
+2. Use the toggle switch to enable or disable the extension's functionality.
+3. On supported websites (like sentencesearch.neocities.org), copy buttons will automatically appear next to audio elements.
+4. Click the respective buttons to copy:
+   - **Audio URL**: Copies the URL of the Japanese audio file.
+   - **Japanese Text**: Copies the associated Japanese text.
+   - **English Text**: Copies the corresponding English translation.
 
-### Method 2: Create Icons (Optional)
+## Contributing
 
-Create simple PNG icons in the `icons/` folder:
-- `icon-16.png` (16x16 pixels)
-- `icon-32.png` (32x32 pixels)  
-- `icon-48.png` (48x48 pixels)
-- `icon-128.png` (128x128 pixels)
+Contributions are welcome! If you'd like to improve this extension:
 
-You can use any image editor or generate simple icons with text "🎵" or "JAC".
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and test thoroughly.
+4. Submit a pull request with a clear description of your improvements.
 
-## How to Use
-
-1. **Enable Extension**: Click the extension icon and toggle it ON
-2. **Visit a Language Learning Site**: Navigate to a page with Japanese audio content
-3. **Copy Content**: Use the three buttons that appear:
-   - 🎵 Copy audio URL
-   - 🇯🇵 Copy Japanese text  
-   - 🇺🇸 Copy English text
-4. **Get Notifications**: Success messages appear when content is copied
-
-## Supported Websites
-
-The extension works on any website that contains:
-- Audio files (.mp3, .wav, .m4a)
-- Japanese text (hiragana, katakana, kanji)
-- English translations
-
-It's specifically optimized for the HTML structure you provided, but will work on other language learning sites too.
-
-## Technical Details
-
-- **Permissions**: 
-  - `activeTab`: Access current tab content
-  - `storage`: Save extension settings
-  - `clipboardWrite`: Copy text to clipboard
-  
-- **Content Detection**:
-  - Automatically detects `.search-result` containers
-  - Finds audio links by file extension and URL patterns
-  - Uses regex to identify Japanese characters
-  - Monitors for dynamic content changes
-
-- **Modern APIs**: 
-  - Uses Clipboard API when available
-  - Falls back to `execCommand` for compatibility
-  - Supports both Firefox WebExtensions and Chrome Extension APIs
-
-## Customization
-
-You can modify the extension by editing:
-
-- **Appearance**: Update `content.css` for styling
-- **Detection**: Modify `content.js` selectors for different websites  
-- **Popup**: Customize `popup.html` and `popup.js` for different UI
-- **Permissions**: Add new capabilities in `manifest.json`
-
-## Troubleshooting
-
-**Extension not working?**
-- Make sure it's enabled in the popup
-- Reload the webpage after enabling
-- Check browser console for errors
-
-**No buttons appearing?**
-- The page might not have the expected HTML structure
-- Try refreshing the page
-- Check if audio files are present
-
-**Copy not working?**
-- Grant clipboard permissions when prompted
-- Try right-click → copy as fallback
-
-## Browser Compatibility
-
-- ✅ Firefox 57+ (Recommended)
-- ✅ Chrome/Chromium (with minor manifest changes)
-- ✅ Edge (Chromium-based)
-
-## Privacy
-
-This extension:
-- ✅ Works entirely locally
-- ✅ No data sent to external servers
-- ✅ Only accesses current tab when enabled
-- ✅ Minimal permissions required
-
-## Development
-
-To modify or extend this extension:
-
-1. Edit the source files
-2. Reload the extension in `about:debugging`
-3. Test on your target websites
-4. Submit to Firefox Add-ons if desired
+For bug reports or feature requests, please open an issue on the repository.
 
 ## License
 
-This extension is provided as-is for educational and personal use.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
